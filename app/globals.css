@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================
+   MCG Design System — CSS Custom Properties
+   ========================================= */
+:root {
+  --font-cinzel: 'Cinzel', Georgia, serif;
+  --font-exo2: 'Exo 2', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Core Colors */
+  --color-bg:       #070B18;
+  --color-bg2:      #0A0E22;
+  --color-bg-card:  rgba(13, 18, 48, 0.92);
+  --color-gold:     #D4A843;
+  --color-gold2:    #F0C96A;
+  --color-goldd:    #9A6E2A;
+  --color-white:    #F2F4FF;
+  --color-muted:    #7A8EAA;
+  --color-border:   rgba(212, 168, 67, 0.18);
+
+  /* Spacing Scale */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast:   150ms;
+  --duration-normal: 300ms;
+  --duration-slow:   500ms;
+}
+
+/* =========================================
+   Base Resets
+   ========================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+body {
+  font-family: var(--font-exo2);
+  background-color: var(--color-bg);
+  color: var(--color-white);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-goldd); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+
+/* =========================================
+   Typography Scale
+   ========================================= */
+.font-display { font-family: var(--font-cinzel); }
+
+.text-gradient-gold {
+  background: linear-gradient(90deg, var(--color-goldd), var(--color-gold), var(--color-gold2), var(--color-gold), var(--color-goldd));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 5s linear infinite;
+}
+
+/* =========================================
+   Layered Background Utilities
+   ========================================= */
+.bg-hero {
+  background:
+    radial-gradient(ellipse 80% 70% at 70% 30%, rgba(212,168,67,0.055) 0%, transparent 60%),
+    linear-gradient(160deg, #050810 0%, #0A1028 55%, #070B18 100%);
+}
+
+.circuit-overlay {
+  position: absolute; inset: 0;
+  background-image: url('/assets/circuit-pattern.svg');
+  background-size: 220px 220px;
+  opacity: 0.055;
+  pointer-events: none;
+}
+
+/* =========================================
+   Component Base Styles
+   ========================================= */
+@layer components {
+
+  /* --- Buttons --- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-body font-bold
+           uppercase tracking-widest text-xs cursor-pointer transition-all
+           duration-300 border-none outline-none select-none whitespace-nowrap;
+  }
+
+  .btn-primary {
+    @apply btn px-6 py-3 rounded-sm
+           bg-gradient-to-r from-gold-700 via-gold-400 to-gold-200
+           bg-[length:200%_auto] text-navy-950
+           hover:bg-right hover:shadow-gold-md hover:-translate-y-px
+           focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2
+           focus-visible:ring-offset-navy-900;
+  }
+
+  .btn-outline {
+    @apply btn px-6 py-3 rounded-sm bg-transparent
+           text-gold-400 border border-gold-600/40
+           hover:border-gold-400 hover:bg-gold-400/10 hover:shadow-[0_0_16px_rgba(212,168,67,0.15)]
+           focus-visible:ring-2 focus-visible:ring-gold-400;
+  }
+
+  .btn-ghost {
+    @apply btn px-4 py-2 rounded text-text-muted
+           hover:text-text-primary hover:bg-white/5;
+  }
+
+  .btn-danger {
+    @apply btn px-6 py-3 rounded-sm bg-red-700/80 text-white
+           border border-red-600/40 hover:bg-red-600;
+  }
+
+  /* --- Cards --- */
+  .card {
+    @apply bg-bg-card border border-border-gold rounded
+           transition-all duration-400;
+  }
+
+  .card-hover {
+    @apply card hover:border-gold-400/50 hover:-translate-y-2
+           hover:shadow-gold-lg cursor-pointer;
+  }
+
+  /* --- Form Elements --- */
+  .input {
+    @apply w-full bg-navy-700 border border-gold-600/20 rounded
+           px-4 py-3 text-sm text-text-primary placeholder-text-subtle
+           font-body transition-all duration-200
+           focus:outline-none focus:border-gold-400/60 focus:ring-1 focus:ring-gold-400/30
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-error {
+    @apply border-red-500/60 focus:border-red-400 focus:ring-red-400/30;
+  }
+
+  .label {
+    @apply block text-xs font-bold uppercase tracking-widest
+           text-text-muted mb-1.5;
+  }
+
+  .error-msg {
+    @apply text-xs text-red-400 mt-1.5 flex items-center gap-1;
+  }
+
+  /* --- Section Helpers --- */
+  .section-tag {
+    @apply text-2xs font-bold tracking-[0.3em] uppercase text-gold-400 mb-3;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl font-bold text-text-primary leading-tight;
+  }
+
+  .section-sub {
+    @apply text-sm text-text-muted leading-relaxed;
+  }
+
+  /* --- Badges --- */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm
+           text-2xs font-bold tracking-widest uppercase;
+  }
+
+  .badge-gold {
+    @apply badge bg-gold-400/10 text-gold-400 border border-gold-400/25;
+  }
+
+  .badge-muted {
+    @apply badge bg-white/5 text-text-muted border border-white/10;
+  }
+
+  /* --- Portal Specific --- */
+  .portal-sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded text-sm
+           text-text-muted transition-all duration-200 cursor-pointer
+           hover:text-text-primary hover:bg-white/5;
+  }
+
+  .portal-sidebar-link.active {
+    @apply text-gold-400 bg-gold-400/8 border-l-2 border-gold-400;
+  }
+}
+
+/* =========================================
+   Animations
+   ========================================= */
+@keyframes shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGold {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.04); }
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes scrollDot {
+  0%, 100% { opacity: 0; transform: translateY(0); }
+  50%       { opacity: 1; transform: translateY(8px); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* =========================================
+   MDX Content Styles
+   ========================================= */
+.prose-mcg {
+  @apply text-text-muted leading-relaxed;
+}
+.prose-mcg h1, .prose-mcg h2, .prose-mcg h3 {
+  @apply font-display text-text-primary font-bold mt-8 mb-4;
+}
+.prose-mcg h1 { @apply text-3xl; }
+.prose-mcg h2 { @apply text-2xl; }
+.prose-mcg h3 { @apply text-xl; }
+.prose-mcg p  { @apply mb-4 text-sm leading-7; }
+.prose-mcg ul { @apply list-none pl-0 mb-4 space-y-2; }
+.prose-mcg ul li::before { content: '›'; @apply text-gold-400 mr-2; }
+.prose-mcg ol { @apply list-decimal pl-6 mb-4 space-y-2; }
+.prose-mcg a  { @apply text-gold-400 underline underline-offset-2 hover:text-gold-200; }
+.prose-mcg blockquote {
+  @apply border-l-2 border-gold-400 pl-4 py-1 my-6
+         bg-gold-400/5 rounded-r text-text-muted italic;
+}
+.prose-mcg code {
+  @apply bg-navy-700 text-gold-300 px-1.5 py-0.5 rounded text-xs font-mono;
+}
+.prose-mcg pre {
+  @apply bg-navy-800 rounded-md p-4 overflow-x-auto my-6 border border-border-gold;
+}
+.prose-mcg pre code { @apply bg-transparent p-0; }
+.prose-mcg strong { @apply text-text-primary font-semibold; }
+.prose-mcg hr { @apply border-border-gold my-8; }
+.prose-mcg table { @apply w-full text-sm border-collapse mb-6; }
+.prose-mcg th { @apply text-left font-bold text-text-primary border-b border-border-gold pb-2 text-xs uppercase tracking-wider; }
+.prose-mcg td { @apply border-b border-border-gold/30 py-2 text-text-muted; }
+
+/* =========================================
+   Utility Overrides
+   ========================================= */
+.animation-delay-100  { animation-delay: 0.1s; }
+.animation-delay-200  { animation-delay: 0.2s; }
+.animation-delay-300  { animation-delay: 0.3s; }
+.animation-delay-400  { animation-delay: 0.4s; }
+.animation-delay-500  { animation-delay: 0.5s; }
+.animation-delay-600  { animation-delay: 0.6s; }
+.animation-delay-800  { animation-delay: 0.8s; }
+.animation-delay-1000 { animation-delay: 1.0s; }
+
+.animate-float-in {
+  animation: floatIn 0.8s var(--ease-smooth) both;
+}

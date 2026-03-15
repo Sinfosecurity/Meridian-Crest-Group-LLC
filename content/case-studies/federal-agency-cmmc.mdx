@@ -1,0 +1,151 @@
+---
+title: "DoD Contractor Achieves CMMC Level 2 Certification in 90 Days"
+client: "Tier 1 Defense Manufacturer (Confidential)"
+industry: "Defense & Aerospace"
+service: "Cybersecurity"
+date: "2025-02-01"
+duration: "90 days"
+challenge: "A Tier 1 DoD contractor faced a hard deadline for CMMC 2.0 Level 2 certification with 47 unresolved practices and a $42M contract at risk."
+outcome: "Full CMMC Level 2 certification achieved 12 days ahead of contract deadline. Zero findings at C3PAO assessment."
+metrics:
+  - label: "Time to Certify"
+    value: "90 Days"
+    delta: "2× faster than industry average"
+  - label: "Practices Remediated"
+    value: "47/47"
+    delta: "100% compliance on first assessment"
+  - label: "Contract Value Retained"
+    value: "$42M"
+    delta: "at risk without certification"
+  - label: "Audit Findings"
+    value: "0"
+    delta: "clean C3PAO assessment"
+featured: true
+---
+
+## Background
+
+Our client, a Tier 1 aerospace and defense manufacturer, received notification from their prime contractor that CMMC Level 2 certification was required within 90 days as a condition of contract renewal. The contract represented $42M in annual revenue.
+
+A preliminary internal review identified 47 unresolved CMMC Level 2 practices — roughly 43% of the full 110-practice requirement. With limited internal security expertise and no existing security operations capability, the client engaged Meridian Crest Group on an emergency basis.
+
+## The Challenge
+
+The obstacles were significant:
+
+- **Hard deadline**: 90 days to full certification — well below the 6–18 month timeline typical for organizations at this maturity level
+- **Fragmented infrastructure**: IT systems spanning three facilities with inconsistent configurations and no central management
+- **No security policies**: Zero formal security documentation; no SSP, no POA&M, no incident response plan
+- **ITAR data handling**: Active ITAR-controlled technical data requiring elevated controls that standard CMMC guidance doesn't fully address
+- **Internal capacity**: Two-person IT team with no security certifications or CMMC experience
+- **Budget constraints**: Fixed remediation budget requiring careful prioritization of spend
+
+## Our Approach
+
+Meridian Crest Group deployed a dedicated four-person team — a CMMC Registered Practitioner, a senior security engineer, a GRC specialist, and a project manager — embedded on-site from Day 1.
+
+### Phase 1: Accelerated Gap Assessment (Days 1–14)
+
+We began with a comprehensive gap analysis against all 110 CMMC Level 2 practices. Our methodology:
+
+1. **System inventory**: Identified 340+ endpoints, 12 servers, 4 network segments, and 6 cloud service dependencies — several of which were unknown to the client
+2. **Practice mapping**: Assessed each of the 110 practices against existing controls using evidence-based interviews and technical validation
+3. **Risk scoring**: Scored each gap by remediation effort, cost, and risk priority
+4. **Roadmap delivery**: Delivered a day-by-day remediation roadmap with resource assignments and dependencies by Day 14
+
+Key finding: 47 practices were unmet or partially met. Of these, 12 were critical (directly tied to CUI protection), 22 were high priority, and 13 were moderate.
+
+### Phase 2: Technical Remediation (Days 15–60)
+
+Our engineers executed the technical remediation roadmap in parallel workstreams to maximize throughput:
+
+**Identity & Access Management:**
+- Deployed phishing-resistant MFA (hardware FIDO2 keys) for all 140 user accounts
+- Implemented privileged access workstations for system administrators
+- Enforced least-privilege access with role-based access control across all systems
+- Configured automated session termination after 15 minutes of inactivity
+
+**Network Segmentation:**
+- Designed and implemented CUI network segment with strict ingress/egress controls
+- Deployed next-generation firewall with application-layer inspection
+- Encrypted all internal traffic within the CUI boundary (FIPS 140-2 validated)
+- Implemented DNS filtering and egress monitoring
+
+**Endpoint Protection:**
+- Deployed EDR solution across all 340+ endpoints in 72 hours
+- Enforced automated patching with 30-day SLA for critical patches
+- Implemented application allowlisting on systems processing CUI
+- Deployed full-disk encryption on all laptops and workstations
+
+**Monitoring & Logging:**
+- Deployed SIEM with custom detection rules aligned to CMMC requirements
+- Implemented log retention policy (90 days hot, 3 years cold)
+- Configured security alerting with defined escalation paths
+- Established baseline for anomalous behavior detection
+
+### Phase 3: Policy & Documentation (Days 25–75)
+
+In parallel with technical remediation, our GRC team developed the complete documentation package:
+
+- **System Security Plan (SSP)**: 280-page document covering all 110 practices with control descriptions, responsible parties, and evidence pointers
+- **Plan of Action & Milestones (POA&M)**: Maintained throughout remediation as living document
+- **24 supporting policies and procedures**: Including incident response plan, access control policy, configuration management, media protection, physical security, and system and communications protection
+- **User Awareness Training**: Developed and delivered CMMC-specific training to all 140 staff with completion tracking; 100% completion by Day 60
+
+### Phase 4: Internal Mock Assessment (Days 76–82)
+
+Before the C3PAO assessment, we conducted an internal mock assessment simulating the exact assessment methodology:
+
+- Tested all 110 practices against the SSP claims using objective evidence
+- Identified 2 minor discrepancies in documentation (not technical gaps)
+- Both discrepancies resolved within 48 hours
+- Delivered assessment-ready evidence package to client's C3PAO
+
+### Phase 5: C3PAO Assessment (Days 83–88)
+
+The C3PAO conducted their formal assessment over 4 days:
+- Day 83–84: Document review
+- Day 85–86: Technical interviews and system demonstrations
+- Day 87–88: Finding review and scoring
+
+**Result: All 110 CMMC Level 2 practices assessed as "MET." Zero findings.**
+
+Certification letter issued on Day 88 — 12 days ahead of the contract deadline.
+
+## The Outcome
+
+The $42M contract was retained. The client received their CMMC Level 2 certificate with zero findings — a result achieved by fewer than 20% of organizations on their first assessment attempt.
+
+Beyond the certification, the engagement left the client with:
+
+- A fully operational security program they didn't have before
+- Continuous monitoring capability through our managed SOC service
+- A trained internal team capable of maintaining compliance
+- Documentation that serves as the foundation for future compliance frameworks
+
+> "We didn't think it was possible in 90 days. Meridian Crest Group didn't just hit the deadline — they built us a security program that actually works. The day after we got our certificate, they found a configuration issue on our perimeter that our previous IT team had missed for two years."
+>
+> — VP of IT, Defense Manufacturer
+
+## What We Learned
+
+This engagement reinforced several principles we bring to every CMMC program:
+
+1. **Speed requires a dedicated team.** You cannot compress an 18-month program into 90 days with a part-time resource — a full-time embedded team is the only path.
+
+2. **Documentation and technical remediation must be parallel.** Organizations that remediate first and document second inevitably run out of time. The SSP should be written as controls are implemented, not after.
+
+3. **The mock assessment is non-negotiable.** Every finding we identified internally was a finding that would have been cited by the C3PAO. The mock assessment is the difference between first-attempt success and a costly remediation cycle.
+
+4. **Train the organization, not just the assessors.** The human element — phishing awareness, CUI handling, incident reporting — accounts for roughly 30% of CMMC practices. Technical controls alone cannot achieve compliance.
+
+## Post-Engagement
+
+Following certification, the client engaged Meridian Crest Group on an ongoing Managed Security Services retainer, including:
+
+- 24/7 SOC monitoring with 15-minute escalation SLA
+- Annual CMMC reassessment support
+- Continuous vulnerability management
+- Quarterly tabletop exercises
+
+The client's risk score, as measured by our TPRM platform, has improved from 48/100 at engagement start to 84/100 at their 6-month post-certification review.
